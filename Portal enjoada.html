@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Oficial da Enjoada</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-image: url('./fundo.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      transition: background 0.8s ease;
+      overflow-x: hidden;
+    }
+
+    /* Tema Natalino ativado após o login */
+    body.natal-mode {
+      background: radial-gradient(circle at top, #1b4332, #081c15 70%), url('./fundo.jpg');
+      background-blend-mode: multiply;
+    }
+
+    /* Flocos de neve */
+    .snowflake {
+      position: fixed;
+      top: -20px;
+      color: #fff;
+      font-size: 1.2rem;
+      user-select: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear infinite;
+      opacity: 0.85;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    /* --- TELA 1: LOGIN --- */
+    .container {
+      width: 100%;
+      max-width: 880px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      z-index: 2;
+    }
+
+    .left-panel {
+      background: linear-gradient(135deg, rgba(243, 217, 250, 0.92), rgba(255, 214, 224, 0.92));
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .left-panel h1 {
+      font-size: 1.75rem;
+      color: #1f1f1f;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .left-panel .subtitle {
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      color: #4a4a4a;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .mascot {
+      font-size: 5rem;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.15));
+    }
+
+    .speech-bubble {
+      background: #fff;
+      border: 2px solid #222;
+      border-radius: 18px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #222;
+      margin-bottom: 18px;
+      box-shadow: 3px 3px 0 #222;
+    }
+
+    .alert-box {
+      background: #fff;
+      border: 2px solid #d9385a;
+      border-radius: 12px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 240px;
+      box-shadow: 0 6px 15px rgba(217, 56, 90, 0.2);
+    }
+
+    .alert-header {
+      background: #d9385a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px;
+    }
+
+    .alert-body {
+      padding: 10px;
+      font-size: 0.8rem;
+      color: #222;
+      font-weight: 700;
+    }
+
+    .right-panel {
+      background: rgba(255, 250, 245, 0.94);
+      padding: 40px 35px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right-panel h2 {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #1f1f1f;
+    }
+
+    .right-panel .desc {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      color: #222;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #d8c8d0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .form-group input:focus {
+      border-color: #e63968;
+      box-shadow: 0 0 0 3px rgba(230, 57, 104, 0.15);
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: #777;
+      margin-top: 4px;
+      display: block;
+    }
+
+    .checks {
+      margin: 14px 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #333;
+    }
+
+    .checks label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .checks input[type="checkbox"] {
+      accent-color: #e63968;
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      background: #e63968;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-submit:hover {
+      background: #cc2955;
+      transform: translateY(-1px);
+    }
+
+    .extra-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-small {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      color: #444;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-small:hover {
+      background: #f5ebef;
+    }
+
+    .msg-feedback {
+      margin-top: 14px;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .msg-error {
+      background: #ffe0e6;
+      color: #b81d43;
+      border: 1px solid #f5a3b7;
+    }
+
+    .msg-success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    /* --- TELA 2: NATAL DA ENJOADA --- */
+    .natal-card {
+      display: none;
+      width: 100%;
+      max-width: 620px;
+      background: rgba(255, 250, 245, 0.96);
+      border: 4px solid #c1121f;
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      position: relative;
+      z-index: 2;
+      animation: popIn 0.5s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .natal-badge {
+      display: inline-block;
+      background: #1b4332;
+      color: #ffd166;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .natal-card h1 {
+      color: #c1121f;
+      font-size: 1.85rem;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .natal-sub {
+      color: #333;
+      font-size: 0.98rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .naughty-list {
+      background: #fff1f2;
+      border: 1.5px dashed #c1121f;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 20px;
+      text-align: left;
+      font-size: 0.88rem;
+      color: #2b2d42;
+    }
+
+    .naughty-list p {
+      margin-bottom: 6px;
+    }
+
+    .naughty-list p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Arena onde o botão de presente foge */
+    .arena-presente {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      background: linear-gradient(180deg, #f8f9fa, #e9ecef);
+      border: 2px solid #dee2e6;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-presente {
+      position: absolute;
+      padding: 13px 22px;
+      background: linear-gradient(135deg, #d00000, #9d0208);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.95rem;
+      border: 2px solid #ffd166;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(208, 0, 0, 0.35);
+      transition: top 0.18s ease-out, left 0.18s ease-out, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn-presente:hover {
+      transform: scale(1.05);
+    }
+
+    .status-fuga {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #9d0208;
+      min-height: 22px;
+      margin-bottom: 10px;
+    }
+
+    /* Caixa de revelação final */
+    .premio-revelado {
+      display: none;
+      background: linear-gradient(135deg, #1b4332, #2d6a4f);
+      color: #fff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      margin-top: 10px;
+      border: 3px solid #ffd166;
+      animation: popIn 0.45s ease;
+    }
+
+    .premio-revelado .emoji-topo {
+      font-size: 3rem;
+      margin-bottom: 8px;
+    }
+
+    .premio-revelado h2 {
+      color: #ffd166;
+      font-size: 1.45rem;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .mensagem-final {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA 1: LOGIN -->
+  <div class="container" id="loginScreen">
+    <div class="left-panel">
+      <h1>SISTEMA EXCLUSIVO DA ENJOADA</h1>
+      <span class="subtitle">PORTAL OFICIAL DA ENJOADA</span>
+
+      <div class="mascot">😼🕶️</div>
+
+      <div class="speech-bubble">
+        “NÃO GOSTEI DE NADA, MAS VOU ENTRAR”
+      </div>
+
+      <div class="alert-box">
+        <div class="alert-header">⚠️ ALERTA DE PACIÊNCIA</div>
+        <div class="alert-body">
+          NÍVEL CRÍTICO (1%)<br />
+          <small style="font-weight: 500; color: #555;">Área restrita para pessoas complicadas</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <h2>LOGIN DAS ENJOADAS</h2>
+      <p class="desc">Acesso restrito para quem já acorda revirando os olhos</p>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="user">Usuária:</label>
+          <input type="text" id="user" placeholder="Digite o usuário..." required />
+          <span class="hint">(Já entra reclamando)</span>
+        </div>
+
+        <div class="form-group">
+          <label for="pass">Senha:</label>
+          <input type="password" id="pass" placeholder="Digite a senha..." required />
+          <span class="hint">(E com muito orgulho!)</span>
+        </div>
+
+        <div class="checks">
+          <label><input type="checkbox" checked /> Confirmo que vou achar defeito em tudo</label>
+          <label><input type="checkbox" checked /> Sou enjoada sim, e daí?</label>
+        </div>
+
+        <button type="submit" class="btn-submit">ENTRAR (E RECLAMAR DEPOIS)</button>
+
+        <div class="extra-buttons">
+          <button type="button" class="btn-small" onclick="mostrarAviso('A senha é literalmente: sou mesmo 🙄')">🙄 Esqueci a paciência</button>
+          <button type="button" class="btn-small" onclick="mostrarAviso('O gerente também não aguenta mais!')">⚠️ Reclamar com o gerente</button>
+          <button type="button" class="btn-small" id="btnFoge" onmouseover="fugirBotaoLogin()">🚫 Não gostei desse botão</button>
+        </div>
+
+        <div id="feedback" class="msg-feedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TELA 2: NATAL DA ENJOADA -->
+  <div class="natal-card" id="natalScreen">
+    <div class="natal-badge">🎅 RELATÓRIO DO PAPAI NOEL • DEZEMBRO</div>
+    <h1>🎄 Feliz Natal, Enjoada! 🎄</h1>
+    <p class="natal-sub">
+      Mediante as suas reclamações, mandei o papai noel adiantar seu presente... Espero que nãoo se importe rs
+    </p>
+
+    <div class="naughty-list">
+      <p>📋 <strong>Auditoria Natalina:</strong></p>
+      <p>❌ Reclamou até do clima sem motivo: <strong>Confirmado</strong></p>
+      <p>❌ Fez cara de poucos amigos hoje: <strong>Confirmado</strong></p>
+      <p>✅ Não é Wepink mas ainda é um presentão: <strong>Com certeza!</strong></p>
+    </div>
+
+    <div id="areaJogo">
+      <p class="status-fuga" id="statusFuga">Tente clicar no botão abaixo para resgatar seu presente 👇</p>
+
+      <div class="arena-presente" id="arena">
+        <button type="button" class="btn-presente" id="btnPresente">
+          🎁 ABRIR MEU PRESENTE
+        </button>
+      </div>
+    </div>
+
+    <div class="premio-revelado" id="premioFinal">
+      <div class="emoji-topo">🎅🎁✨</div>
+      <h2>Parabéns, você ganhou seu presente, eu mesmo!</h2>
+      <div class="mensagem-final">
+        Espero ter tirado uma risadinha sua depois de um dia BLÉ 😊🎄
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const feedback = document.getElementById('feedback');
+    const loginScreen = document.getElementById('loginScreen');
+    const natalScreen = document.getElementById('natalScreen');
+
+    // Lógica do Login
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const user = document.getElementById('user').value.trim().toLowerCase();
+      const pass = document.getElementById('pass').value.trim().toLowerCase();
+
+      if (user === 'enjoada' && pass === 'sou mesmo') {
+        feedback.className = 'msg-feedback msg-success';
+        feedback.style.display = 'block';
+        feedback.innerText = '✅ Acesso liberado! Preparando o trenó...';
+
+        const botaoEntrar = form.querySelector('button[type="submit"]');
+        botaoEntrar.disabled = true;
+
+        setTimeout(() => {
+          loginScreen.style.display = 'none';
+          natalScreen.style.display = 'block';
+          document.body.classList.add('natal-mode');
+          criarNeve();
+        }, 800);
+      } else {
+        feedback.className = 'msg-feedback msg-error';
+        feedback.style.display = 'block';
+        feedback.innerText = '❌ Errou! Até nisso você tá complicando? (Dica: enjoada / sou mesmo)';
+      }
+    });
+
+    function mostrarAviso(texto) {
+      feedback.className = 'msg-feedback msg-error';
+      feedback.style.display = 'block';
+      feedback.innerText = texto;
+    }
+
+    function fugirBotaoLogin() {
+      const btn = document.getElementById('btnFoge');
+      const x = Math.floor(Math.random() * 60) - 30;
+      const y = Math.floor(Math.random() * 40) - 20;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // --- Lógica do Botão Fujão de Natal ---
+    const btnPresente = document.getElementById('btnPresente');
+    const arena = document.getElementById('arena');
+    const statusFuga = document.getElementById('statusFuga');
+    let tentativas = 0;
+    const maxFugas = 6; // Foge 6 vezes para dar graça e depois deixa pegar!
+
+    const frasesProvocacao = [
+      "Opa! Muito lenta, enjoada! 😂",
+      "Calma, não revira o olho ainda! 🎅",
+      "Quase! Tá achando que presente bom vem fácil? 🏃‍♂️💨",
+      "Se reclamar, o Papai Noel leva embora! 🎄",
+      "Última chance antes de virar carvão... 👀",
+      "Tá bom, vai... agora eu deixo você pegar! 🎁"
+    ];
+
+    function moverPresente() {
+      if (tentativas < maxFugas) {
+        const maxX = arena.clientWidth - btnPresente.offsetWidth - 16;
+        const maxY = arena.clientHeight - btnPresente.offsetHeight - 16;
+
+        const randomX = Math.max(8, Math.floor(Math.random() * maxX));
+        const randomY = Math.max(8, Math.floor(Math.random() * maxY));
+
+        btnPresente.style.left = randomX + 'px';
+        btnPresente.style.top = randomY + 'px';
+
+        statusFuga.innerText = frasesProvocacao[tentativas] || "Corre! 🎁";
+        tentativas++;
+      }
+    }
+
+    // Foge quando passa o mouse (PC)
+    btnPresente.addEventListener('mouseover', moverPresente);
+
+    // Também foge ao tocar na tela antes das 6 tentativas (Celular)
+    btnPresente.addEventListener('touchstart', function(e) {
+      if (tentativas < maxFugas) {
+        e.preventDefault();
+        moverPresente();
+      }
+    });
+
+    // Quando consegue clicar no botão
+    btnPresente.addEventListener('click', function() {
+      document.getElementById('areaJogo').style.display = 'none';
+      document.getElementById('premioFinal').style.display = 'block';
+    });
+
+    // Efeito de neve caindo na tela natalina
+    function criarNeve() {
+      const simbolos = ['❄️', '❅', '❆', '✨'];
+      for (let i = 0; i < 28; i++) {
+        const floco = document.createElement('div');
+        floco.classList.add('snowflake');
+        floco.innerText = simbolos[Math.floor(Math.random() * simbolos.length)];
+        floco.style.left = Math.random() * 100 + 'vw';
+        floco.style.animationDuration = (Math.random() * 4 + 4) + 's';
+        floco.style.animationDelay = (Math.random() * 4) + 's';
+        floco.style.fontSize = (Math.random() * 12 + 12) + 'px';
+        document.body.appendChild(floco);
+      }
+    }
+  </script>
+
+</body>
+</html>
